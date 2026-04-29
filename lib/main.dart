@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'home_page.dart';
+import 'package:flutter_basics/pages/login_page.dart';
+import 'pages/home_page.dart';
 
 void main() {
   runApp( MyApp());
@@ -11,8 +12,16 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'MyBoli',
-      home: HomePage(),
+      title: 'Your Happy Life',
+      themeMode: ThemeMode.dark,
+      theme: ThemeData(
+        brightness: Brightness.light
+      ),
+      routes:
+        {
+        "/": (Context) => LoginPage(),
+        "/Home": (Context) => HomePage(),
+        }
     );
   }
 }
